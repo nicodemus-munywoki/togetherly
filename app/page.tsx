@@ -1,69 +1,101 @@
-import Image from "next/image";
+import Link from 'next/link';
+import { ArrowRight, Lock, ShieldCheck, Users } from 'lucide-react';
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="flex flex-1 flex-col justify-between gap-12 py-6 sm:py-10">
+      {/* Hero */}
+      <section className="mx-auto flex max-w-3xl flex-col items-center text-center">
+        <div className="inline-flex items-center gap-2 rounded-full border border-border bg-(--surface) px-3.5 py-1 text-xs font-medium text-muted-foreground">
+          <ShieldCheck className="h-3.5 w-3.5 text-accent" />
+          <span>Members-Only Contributions Ledger</span>
+        </div>
+
+        <h1 className="mt-6 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+          Organize family contributions with{' '}
+          <span className="text-accent">clear accountability.</span>
+        </h1>
+
+        <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
+          The Josephine&apos;s keeps pledges, payments, and balances in one
+          place. Ledger records stay private and are only visible to signed-in
+          members.
+        </p>
+
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href="/dashboard"
+            className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground transition hover:bg-(--accent-strong)"
+          >
+            <span>Open Dashboard</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+          <Link
+            href="#how-it-works"
+            className="inline-flex items-center justify-center rounded-lg border border-border bg-(--surface) px-5 py-2.5 text-sm font-medium text-foreground transition hover:bg-(--surface-elevated)"
+          >
+            How Access Works
+          </Link>
+        </div>
+
+        {/* Privacy Notice (No data exposed) */}
+        <div className="mt-10 w-full max-w-xl rounded-2xl border border-border bg-(--surface)/90 p-5 text-left">
+          <div className="flex items-start gap-3">
+            <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-(--surface-elevated) text-accent">
+              <Lock className="h-4 w-4" />
+            </div>
+            <div>
+              <p className="text-sm font-medium text-foreground">
+                No public ledger data is displayed here
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                Contributor names, pledge amounts, and payment history are
+                loaded only after authentication via Neon Managed Auth and
+                session verification on the server.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Simple 3-Card Overview */}
+      <section
+        id="how-it-works"
+        className="mx-auto grid w-full max-w-5xl gap-4 sm:grid-cols-3"
+      >
+        <div className="rounded-xl border border-border bg-(--surface) p-5">
+          <Lock className="h-4 w-4 text-accent" />
+          <h2 className="mt-3 text-sm font-semibold text-foreground">
+            Session-Gated Records
+          </h2>
+          <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+            Unauthenticated visitors never see member balances or contribution
+            rows.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="rounded-xl border border-border bg-(--surface) p-5">
+          <Users className="h-4 w-4 text-accent" />
+          <h2 className="mt-3 text-sm font-semibold text-foreground">
+            Pledges &amp; Payments
+          </h2>
+          <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+            Track committed pledges alongside confirmed payments inside the
+            dashboard once signed in.
+          </p>
         </div>
-      </main>
+
+        <div className="rounded-xl border border-border bg-(--surface) p-5">
+          <ShieldCheck className="h-4 w-4 text-accent" />
+          <h2 className="mt-3 text-sm font-semibold text-foreground">
+            Neon Postgres Backed
+          </h2>
+          <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+            Stored directly in Neon Postgres with consistent totals and clear
+            history.
+          </p>
+        </div>
+      </section>
     </div>
   );
 }
