@@ -17,7 +17,7 @@ export default function HomePage() {
         </h1>
 
         <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
-          The Josephine&apos;s keeps pledges, payments, and balances in one
+          Togetherly keeps pledges, payments, and balances in one
           place. Ledger records stay private and are only visible to signed-in
           members.
         </p>
