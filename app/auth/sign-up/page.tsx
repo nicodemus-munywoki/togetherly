@@ -156,7 +156,7 @@ export default function SignUpForm() {
           </Link>
         </p>
         <span className='text-center text-xs text-slate-500'>
-          powered by nicBits
+          powered by nicKit
         </span>
       </form>
     </div>
